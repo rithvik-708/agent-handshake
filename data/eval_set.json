@@ -1,0 +1,1506 @@
+{
+ "profiles": [
+  {
+   "id": "eval-00",
+   "owner_name": "Eval Founder 00",
+   "headline": "Founder working on payments infrastructure",
+   "stage": "seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "payments infrastructure",
+    "card issuing"
+   ],
+   "offers": [
+    "payments infrastructure",
+    "card issuing"
+   ],
+   "asks": [
+    "machine learning models",
+    "data science"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-0",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-01",
+   "owner_name": "Eval Founder 01",
+   "headline": "Founder working on machine learning models",
+   "stage": "idea",
+   "timezone": "America/New_York",
+   "skills": [
+    "machine learning models",
+    "data science"
+   ],
+   "offers": [
+    "machine learning models",
+    "data science"
+   ],
+   "asks": [
+    "payments infrastructure",
+    "card issuing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-1",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-02",
+   "owner_name": "Eval Founder 02",
+   "headline": "Founder working on enterprise sales",
+   "stage": "idea",
+   "timezone": "Europe/London",
+   "skills": [
+    "enterprise sales",
+    "sales hiring"
+   ],
+   "offers": [
+    "enterprise sales",
+    "sales hiring"
+   ],
+   "asks": [
+    "hardware prototyping",
+    "contract manufacturing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-2",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-03",
+   "owner_name": "Eval Founder 03",
+   "headline": "Founder working on hardware prototyping",
+   "stage": "pre-seed",
+   "timezone": "America/New_York",
+   "skills": [
+    "hardware prototyping",
+    "contract manufacturing"
+   ],
+   "offers": [
+    "hardware prototyping",
+    "contract manufacturing"
+   ],
+   "asks": [
+    "enterprise sales",
+    "sales hiring"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-3",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-04",
+   "owner_name": "Eval Founder 04",
+   "headline": "Founder working on product design",
+   "stage": "series-a",
+   "timezone": "America/New_York",
+   "skills": [
+    "product design",
+    "brand identity"
+   ],
+   "offers": [
+    "product design",
+    "brand identity"
+   ],
+   "asks": [
+    "startup legal",
+    "contract negotiation"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-4",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-05",
+   "owner_name": "Eval Founder 05",
+   "headline": "Founder working on startup legal",
+   "stage": "series-a",
+   "timezone": "America/New_York",
+   "skills": [
+    "startup legal",
+    "contract negotiation"
+   ],
+   "offers": [
+    "startup legal",
+    "contract negotiation"
+   ],
+   "asks": [
+    "product design",
+    "brand identity"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-5",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-06",
+   "owner_name": "Eval Founder 06",
+   "headline": "Founder working on seed fundraising",
+   "stage": "idea",
+   "timezone": "America/Chicago",
+   "skills": [
+    "seed fundraising",
+    "investor intros"
+   ],
+   "offers": [
+    "seed fundraising",
+    "investor intros"
+   ],
+   "asks": [
+    "growth marketing",
+    "paid acquisition"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-6",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-07",
+   "owner_name": "Eval Founder 07",
+   "headline": "Founder working on growth marketing",
+   "stage": "idea",
+   "timezone": "America/Toronto",
+   "skills": [
+    "growth marketing",
+    "paid acquisition"
+   ],
+   "offers": [
+    "growth marketing",
+    "paid acquisition"
+   ],
+   "asks": [
+    "seed fundraising",
+    "investor intros"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-7",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-08",
+   "owner_name": "Eval Founder 08",
+   "headline": "Founder working on cloud devops",
+   "stage": "idea",
+   "timezone": "America/Chicago",
+   "skills": [
+    "cloud devops",
+    "kubernetes"
+   ],
+   "offers": [
+    "cloud devops",
+    "kubernetes"
+   ],
+   "asks": [
+    "security audits",
+    "penetration testing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-8",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-09",
+   "owner_name": "Eval Founder 09",
+   "headline": "Founder working on security audits",
+   "stage": "pre-seed",
+   "timezone": "Europe/London",
+   "skills": [
+    "security audits",
+    "penetration testing"
+   ],
+   "offers": [
+    "security audits",
+    "penetration testing"
+   ],
+   "asks": [
+    "cloud devops",
+    "kubernetes"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-9",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-10",
+   "owner_name": "Eval Founder 10",
+   "headline": "Founder working on ios development",
+   "stage": "idea",
+   "timezone": "America/Toronto",
+   "skills": [
+    "ios development",
+    "android development"
+   ],
+   "offers": [
+    "ios development",
+    "android development"
+   ],
+   "asks": [
+    "data engineering",
+    "analytics pipelines"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-10",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-11",
+   "owner_name": "Eval Founder 11",
+   "headline": "Founder working on data engineering",
+   "stage": "pre-seed",
+   "timezone": "America/New_York",
+   "skills": [
+    "data engineering",
+    "analytics pipelines"
+   ],
+   "offers": [
+    "data engineering",
+    "analytics pipelines"
+   ],
+   "asks": [
+    "ios development",
+    "android development"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-11",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-12",
+   "owner_name": "Eval Founder 12",
+   "headline": "Founder working on clinical trials",
+   "stage": "pre-seed",
+   "timezone": "Europe/London",
+   "skills": [
+    "clinical trials",
+    "hospital partnerships"
+   ],
+   "offers": [
+    "clinical trials",
+    "hospital partnerships"
+   ],
+   "asks": [
+    "carbon accounting",
+    "climate policy"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-12",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-13",
+   "owner_name": "Eval Founder 13",
+   "headline": "Founder working on carbon accounting",
+   "stage": "idea",
+   "timezone": "America/Toronto",
+   "skills": [
+    "carbon accounting",
+    "climate policy"
+   ],
+   "offers": [
+    "carbon accounting",
+    "climate policy"
+   ],
+   "asks": [
+    "clinical trials",
+    "hospital partnerships"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-13",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-14",
+   "owner_name": "Eval Founder 14",
+   "headline": "Founder working on curriculum design",
+   "stage": "pre-seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "curriculum design",
+    "school partnerships"
+   ],
+   "offers": [
+    "curriculum design",
+    "school partnerships"
+   ],
+   "asks": [
+    "supply chain",
+    "logistics operations"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-14",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-15",
+   "owner_name": "Eval Founder 15",
+   "headline": "Founder working on supply chain",
+   "stage": "series-a",
+   "timezone": "Europe/London",
+   "skills": [
+    "supply chain",
+    "logistics operations"
+   ],
+   "offers": [
+    "supply chain",
+    "logistics operations"
+   ],
+   "asks": [
+    "curriculum design",
+    "school partnerships"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-16",
+   "owner_name": "Eval Founder 16",
+   "headline": "Founder working on technical recruiting",
+   "stage": "series-a",
+   "timezone": "Europe/London",
+   "skills": [
+    "technical recruiting",
+    "talent network"
+   ],
+   "offers": [
+    "technical recruiting",
+    "talent network"
+   ],
+   "asks": [
+    "developer community",
+    "open source"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-16",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-17",
+   "owner_name": "Eval Founder 17",
+   "headline": "Founder working on developer community",
+   "stage": "pre-seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "developer community",
+    "open source"
+   ],
+   "offers": [
+    "developer community",
+    "open source"
+   ],
+   "asks": [
+    "technical recruiting",
+    "talent network"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-17",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-18",
+   "owner_name": "Eval Founder 18",
+   "headline": "Founder working on video content",
+   "stage": "seed",
+   "timezone": "America/Toronto",
+   "skills": [
+    "video content",
+    "creator partnerships"
+   ],
+   "offers": [
+    "video content",
+    "creator partnerships"
+   ],
+   "asks": [
+    "financial modeling",
+    "cfo services"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-18",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-19",
+   "owner_name": "Eval Founder 19",
+   "headline": "Founder working on financial modeling",
+   "stage": "seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "financial modeling",
+    "cfo services"
+   ],
+   "offers": [
+    "financial modeling",
+    "cfo services"
+   ],
+   "asks": [
+    "video content",
+    "creator partnerships"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-19",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-20",
+   "owner_name": "Eval Founder 20",
+   "headline": "Founder working on retail distribution",
+   "stage": "idea",
+   "timezone": "America/New_York",
+   "skills": [
+    "retail distribution",
+    "store partnerships"
+   ],
+   "offers": [
+    "retail distribution",
+    "store partnerships"
+   ],
+   "asks": [
+    "government contracts",
+    "public procurement"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-20",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-21",
+   "owner_name": "Eval Founder 21",
+   "headline": "Founder working on government contracts",
+   "stage": "pre-seed",
+   "timezone": "Europe/London",
+   "skills": [
+    "government contracts",
+    "public procurement"
+   ],
+   "offers": [
+    "government contracts",
+    "public procurement"
+   ],
+   "asks": [
+    "retail distribution",
+    "store partnerships"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-21",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-22",
+   "owner_name": "Eval Founder 22",
+   "headline": "Founder working on robotics control",
+   "stage": "series-a",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "robotics control",
+    "embedded firmware"
+   ],
+   "offers": [
+    "robotics control",
+    "embedded firmware"
+   ],
+   "asks": [
+    "lab automation",
+    "assay development"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-22",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-23",
+   "owner_name": "Eval Founder 23",
+   "headline": "Founder working on lab automation",
+   "stage": "idea",
+   "timezone": "America/Toronto",
+   "skills": [
+    "lab automation",
+    "assay development"
+   ],
+   "offers": [
+    "lab automation",
+    "assay development"
+   ],
+   "asks": [
+    "robotics control",
+    "embedded firmware"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-23",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-24",
+   "owner_name": "Eval Founder 24",
+   "headline": "Founder working on search optimization",
+   "stage": "seed",
+   "timezone": "Europe/London",
+   "skills": [
+    "search optimization",
+    "content marketing"
+   ],
+   "offers": [
+    "search optimization",
+    "content marketing"
+   ],
+   "asks": [
+    "insurance underwriting",
+    "claims automation"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-24",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-25",
+   "owner_name": "Eval Founder 25",
+   "headline": "Founder working on insurance underwriting",
+   "stage": "series-a",
+   "timezone": "America/Toronto",
+   "skills": [
+    "insurance underwriting",
+    "claims automation"
+   ],
+   "offers": [
+    "insurance underwriting",
+    "claims automation"
+   ],
+   "asks": [
+    "search optimization",
+    "content marketing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-25",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-26",
+   "owner_name": "Eval Founder 26",
+   "headline": "Founder working on property management",
+   "stage": "idea",
+   "timezone": "America/New_York",
+   "skills": [
+    "property management",
+    "real estate deals"
+   ],
+   "offers": [
+    "property management",
+    "real estate deals"
+   ],
+   "asks": [
+    "game design",
+    "multiplayer servers"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-26",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-27",
+   "owner_name": "Eval Founder 27",
+   "headline": "Founder working on game design",
+   "stage": "series-a",
+   "timezone": "America/New_York",
+   "skills": [
+    "game design",
+    "multiplayer servers"
+   ],
+   "offers": [
+    "game design",
+    "multiplayer servers"
+   ],
+   "asks": [
+    "property management",
+    "real estate deals"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-27",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-28",
+   "owner_name": "Eval Founder 28",
+   "headline": "Founder working on audio engineering",
+   "stage": "seed",
+   "timezone": "America/Toronto",
+   "skills": [
+    "audio engineering",
+    "podcast production"
+   ],
+   "offers": [
+    "audio engineering",
+    "podcast production"
+   ],
+   "asks": [
+    "localization",
+    "translation services"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-28",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-29",
+   "owner_name": "Eval Founder 29",
+   "headline": "Founder working on localization",
+   "stage": "series-a",
+   "timezone": "Europe/London",
+   "skills": [
+    "localization",
+    "translation services"
+   ],
+   "offers": [
+    "localization",
+    "translation services"
+   ],
+   "asks": [
+    "audio engineering",
+    "podcast production"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-29",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-30",
+   "owner_name": "Eval Founder 30",
+   "headline": "Founder working on precision agriculture",
+   "stage": "seed",
+   "timezone": "America/New_York",
+   "skills": [
+    "precision agriculture",
+    "farm operations"
+   ],
+   "offers": [
+    "precision agriculture",
+    "farm operations"
+   ],
+   "asks": [
+    "solar installation",
+    "battery storage"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-30",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-31",
+   "owner_name": "Eval Founder 31",
+   "headline": "Founder working on solar installation",
+   "stage": "seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "solar installation",
+    "battery storage"
+   ],
+   "offers": [
+    "solar installation",
+    "battery storage"
+   ],
+   "asks": [
+    "precision agriculture",
+    "farm operations"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-31",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-32",
+   "owner_name": "Eval Founder 32",
+   "headline": "Founder working on travel booking",
+   "stage": "series-a",
+   "timezone": "America/New_York",
+   "skills": [
+    "travel booking",
+    "hospitality partnerships"
+   ],
+   "offers": [
+    "travel booking",
+    "hospitality partnerships"
+   ],
+   "asks": [
+    "apparel sourcing",
+    "fashion merchandising"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-32",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-33",
+   "owner_name": "Eval Founder 33",
+   "headline": "Founder working on apparel sourcing",
+   "stage": "seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "apparel sourcing",
+    "fashion merchandising"
+   ],
+   "offers": [
+    "apparel sourcing",
+    "fashion merchandising"
+   ],
+   "asks": [
+    "travel booking",
+    "hospitality partnerships"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-33",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-34",
+   "owner_name": "Eval Founder 34",
+   "headline": "Founder working on restaurant operations",
+   "stage": "series-a",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "restaurant operations",
+    "food safety"
+   ],
+   "offers": [
+    "restaurant operations",
+    "food safety"
+   ],
+   "asks": [
+    "drone regulation",
+    "flight operations"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-34",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-35",
+   "owner_name": "Eval Founder 35",
+   "headline": "Founder working on drone regulation",
+   "stage": "series-a",
+   "timezone": "America/New_York",
+   "skills": [
+    "drone regulation",
+    "flight operations"
+   ],
+   "offers": [
+    "drone regulation",
+    "flight operations"
+   ],
+   "asks": [
+    "restaurant operations",
+    "food safety"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-35",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-36",
+   "owner_name": "Eval Founder 36",
+   "headline": "Founder working on smart contracts",
+   "stage": "series-a",
+   "timezone": "America/Toronto",
+   "skills": [
+    "smart contracts",
+    "token economics"
+   ],
+   "offers": [
+    "smart contracts",
+    "token economics"
+   ],
+   "asks": [
+    "payroll compliance",
+    "hr policies"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-36",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-37",
+   "owner_name": "Eval Founder 37",
+   "headline": "Founder working on payroll compliance",
+   "stage": "pre-seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "payroll compliance",
+    "hr policies"
+   ],
+   "offers": [
+    "payroll compliance",
+    "hr policies"
+   ],
+   "asks": [
+    "smart contracts",
+    "token economics"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-37",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-38",
+   "owner_name": "Eval Founder 38",
+   "headline": "Founder working on user research",
+   "stage": "seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "user research",
+    "usability testing"
+   ],
+   "offers": [
+    "user research",
+    "usability testing"
+   ],
+   "asks": [
+    "pricing strategy",
+    "packaging experiments"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-38",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-39",
+   "owner_name": "Eval Founder 39",
+   "headline": "Founder working on pricing strategy",
+   "stage": "series-a",
+   "timezone": "America/Chicago",
+   "skills": [
+    "pricing strategy",
+    "packaging experiments"
+   ],
+   "offers": [
+    "pricing strategy",
+    "packaging experiments"
+   ],
+   "asks": [
+    "user research",
+    "usability testing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-39",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-40",
+   "owner_name": "Eval Founder 40",
+   "headline": "Founder working on machine learning models",
+   "stage": "pre-seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "machine learning models",
+    "general advice"
+   ],
+   "offers": [
+    "machine learning models",
+    "general advice"
+   ],
+   "asks": [
+    "growth marketing",
+    "paid acquisition"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-40",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-41",
+   "owner_name": "Eval Founder 41",
+   "headline": "Founder working on hardware prototyping",
+   "stage": "pre-seed",
+   "timezone": "America/New_York",
+   "skills": [
+    "hardware prototyping",
+    "general advice"
+   ],
+   "offers": [
+    "hardware prototyping",
+    "general advice"
+   ],
+   "asks": [
+    "security audits",
+    "penetration testing"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-41",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-42",
+   "owner_name": "Eval Founder 42",
+   "headline": "Founder working on startup legal",
+   "stage": "pre-seed",
+   "timezone": "Europe/London",
+   "skills": [
+    "startup legal",
+    "general advice"
+   ],
+   "offers": [
+    "startup legal",
+    "general advice"
+   ],
+   "asks": [
+    "data engineering",
+    "analytics pipelines"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-42",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-43",
+   "owner_name": "Eval Founder 43",
+   "headline": "Founder working on growth marketing",
+   "stage": "pre-seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "growth marketing",
+    "general advice"
+   ],
+   "offers": [
+    "growth marketing",
+    "general advice"
+   ],
+   "asks": [
+    "carbon accounting",
+    "climate policy"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-43",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-44",
+   "owner_name": "Eval Founder 44",
+   "headline": "Founder working on security audits",
+   "stage": "seed",
+   "timezone": "America/Chicago",
+   "skills": [
+    "security audits",
+    "general advice"
+   ],
+   "offers": [
+    "security audits",
+    "general advice"
+   ],
+   "asks": [
+    "supply chain",
+    "logistics operations"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-44",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-45",
+   "owner_name": "Eval Founder 45",
+   "headline": "Founder working on data engineering",
+   "stage": "idea",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "data engineering",
+    "general advice"
+   ],
+   "offers": [
+    "data engineering",
+    "general advice"
+   ],
+   "asks": [
+    "developer community",
+    "open source"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-45",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-46",
+   "owner_name": "Eval Founder 46",
+   "headline": "Founder working on carbon accounting",
+   "stage": "series-a",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "carbon accounting",
+    "general advice"
+   ],
+   "offers": [
+    "carbon accounting",
+    "general advice"
+   ],
+   "asks": [
+    "financial modeling",
+    "cfo services"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-46",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-47",
+   "owner_name": "Eval Founder 47",
+   "headline": "Founder working on supply chain",
+   "stage": "idea",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "supply chain",
+    "general advice"
+   ],
+   "offers": [
+    "supply chain",
+    "general advice"
+   ],
+   "asks": [
+    "government contracts",
+    "public procurement"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-47",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "eval-48",
+   "owner_name": "Eval Founder 48",
+   "headline": "Founder working on developer community",
+   "stage": "idea",
+   "timezone": "America/Chicago",
+   "skills": [
+    "developer community",
+    "general advice"
+   ],
+   "offers": [
+    "developer community",
+    "general advice"
+   ],
+   "asks": [
+    "lab automation",
+    "assay development"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-48",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "eval-49",
+   "owner_name": "Eval Founder 49",
+   "headline": "Founder working on financial modeling",
+   "stage": "pre-seed",
+   "timezone": "Europe/Berlin",
+   "skills": [
+    "financial modeling",
+    "general advice"
+   ],
+   "offers": [
+    "financial modeling",
+    "general advice"
+   ],
+   "asks": [
+    "insurance underwriting",
+    "claims automation"
+   ],
+   "verified_signals": [
+    {
+     "type": "github",
+     "url": "https://github.com/eval-49",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "eval-00",
+   "b": "eval-01",
+   "label": "good"
+  },
+  {
+   "a": "eval-02",
+   "b": "eval-03",
+   "label": "good"
+  },
+  {
+   "a": "eval-04",
+   "b": "eval-05",
+   "label": "good"
+  },
+  {
+   "a": "eval-06",
+   "b": "eval-07",
+   "label": "good"
+  },
+  {
+   "a": "eval-08",
+   "b": "eval-09",
+   "label": "good"
+  },
+  {
+   "a": "eval-10",
+   "b": "eval-11",
+   "label": "good"
+  },
+  {
+   "a": "eval-12",
+   "b": "eval-13",
+   "label": "good"
+  },
+  {
+   "a": "eval-14",
+   "b": "eval-15",
+   "label": "good"
+  },
+  {
+   "a": "eval-16",
+   "b": "eval-17",
+   "label": "good"
+  },
+  {
+   "a": "eval-18",
+   "b": "eval-19",
+   "label": "good"
+  },
+  {
+   "a": "eval-20",
+   "b": "eval-21",
+   "label": "good"
+  },
+  {
+   "a": "eval-22",
+   "b": "eval-23",
+   "label": "good"
+  },
+  {
+   "a": "eval-24",
+   "b": "eval-25",
+   "label": "good"
+  },
+  {
+   "a": "eval-26",
+   "b": "eval-27",
+   "label": "good"
+  },
+  {
+   "a": "eval-28",
+   "b": "eval-29",
+   "label": "good"
+  },
+  {
+   "a": "eval-30",
+   "b": "eval-31",
+   "label": "good"
+  },
+  {
+   "a": "eval-32",
+   "b": "eval-33",
+   "label": "good"
+  },
+  {
+   "a": "eval-34",
+   "b": "eval-35",
+   "label": "good"
+  },
+  {
+   "a": "eval-36",
+   "b": "eval-37",
+   "label": "good"
+  },
+  {
+   "a": "eval-38",
+   "b": "eval-39",
+   "label": "good"
+  },
+  {
+   "a": "eval-00",
+   "b": "eval-40",
+   "label": "bad"
+  },
+  {
+   "a": "eval-02",
+   "b": "eval-41",
+   "label": "bad"
+  },
+  {
+   "a": "eval-04",
+   "b": "eval-42",
+   "label": "bad"
+  },
+  {
+   "a": "eval-06",
+   "b": "eval-43",
+   "label": "bad"
+  },
+  {
+   "a": "eval-08",
+   "b": "eval-44",
+   "label": "bad"
+  },
+  {
+   "a": "eval-10",
+   "b": "eval-45",
+   "label": "bad"
+  },
+  {
+   "a": "eval-12",
+   "b": "eval-46",
+   "label": "bad"
+  },
+  {
+   "a": "eval-14",
+   "b": "eval-47",
+   "label": "bad"
+  },
+  {
+   "a": "eval-16",
+   "b": "eval-48",
+   "label": "bad"
+  },
+  {
+   "a": "eval-18",
+   "b": "eval-49",
+   "label": "bad"
+  },
+  {
+   "a": "eval-20",
+   "b": "eval-07",
+   "label": "bad"
+  },
+  {
+   "a": "eval-22",
+   "b": "eval-09",
+   "label": "bad"
+  },
+  {
+   "a": "eval-24",
+   "b": "eval-11",
+   "label": "bad"
+  },
+  {
+   "a": "eval-26",
+   "b": "eval-13",
+   "label": "bad"
+  },
+  {
+   "a": "eval-28",
+   "b": "eval-15",
+   "label": "bad"
+  },
+  {
+   "a": "eval-30",
+   "b": "eval-17",
+   "label": "bad"
+  },
+  {
+   "a": "eval-32",
+   "b": "eval-19",
+   "label": "bad"
+  },
+  {
+   "a": "eval-34",
+   "b": "eval-21",
+   "label": "bad"
+  },
+  {
+   "a": "eval-36",
+   "b": "eval-23",
+   "label": "bad"
+  },
+  {
+   "a": "eval-38",
+   "b": "eval-25",
+   "label": "bad"
+  }
+ ]
+}

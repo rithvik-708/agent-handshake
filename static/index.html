@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Handshake</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Agent Handshake</h1>
+    <p class="sub">Founders' agents find each other, negotiate through a bounded protocol, and ask their humans before anything is booked.</p>
+    <span id="mode" class="pill"></span>
+  </header>
+
+  <main>
+    <section class="panel" id="left">
+      <h2>1. Pick a founder</h2>
+      <select id="founder"><option value="">Choose a founder…</option></select>
+      <div id="founder-card" class="card muted"></div>
+      <h2>2. Top matches</h2>
+      <div id="matches"><p class="muted">Pick a founder to see their top 3 two-sided matches.</p></div>
+      <div class="scenario">
+        <h2>Malicious agent</h2>
+        <p class="muted">Mallory's agent opens with a prompt-injection attempt.</p>
+        <button id="mallory" class="danger">Run Mallory scenario</button>
+      </div>
+    </section>
+
+    <section class="panel" id="middle">
+      <h2>3. Negotiation</h2>
+      <div id="neg-header" class="muted">Click “Negotiate” on a match.</div>
+      <div id="transcript"></div>
+      <div id="approval"></div>
+    </section>
+
+    <section class="panel" id="right">
+      <h2>Live activity</h2>
+      <div id="metrics" class="card"></div>
+      <ul id="feed"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
