@@ -132,6 +132,23 @@ class FixedScores:
         return {"a_needs_b": x, "b_needs_a": y, "reason": "fixed"}, Usage("fixed")
 
 
+async def test_one_failed_llm_call_does_not_fail_matching():
+    from app.llm.client import LLMError
+
+    class Flaky(FixedScores):
+        async def score_match(self, a, b):
+            if b["owner_name"] == "broken":
+                raise LLMError("model refused the request")
+            return await super().score_match(a, b)
+
+    usages: list = []
+    out = await stage2(
+        card("me"), [(card("broken"), 0.9), (card("ok"), 0.5)], Flaky({"ok": (5, 5)}), cache={}, usages=usages
+    )
+    assert [r.agent["owner_name"] for r in out] == ["ok", "broken"]
+    assert out[1].score == 0 and len(usages) == 1
+
+
 async def test_final_score_is_min_of_both_sides():
     me = card("me")
     llm = FixedScores({"one_sided": (10, 1), "mutual": (6, 6)})

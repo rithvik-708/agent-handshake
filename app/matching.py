@@ -8,12 +8,14 @@ by preferences learned from past approvals.
 
 import hashlib
 import json
+import logging
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import Float, bindparam, or_, select
 
 from app.embeddings import cosine
+from app.llm.client import LLMError
 from app.memory import preference_multiplier
 from app.models import EMBED_DIM, Agent, LLMCall, Negotiation
 from app.safety import evidence_weight
@@ -22,6 +24,8 @@ from app.schemas import MatchResult, public_view
 STAGE1_K = 10
 TOP_N = 3
 MAX_TZ_DIFF_HOURS = 8
+
+log = logging.getLogger(__name__)
 
 
 def tz_offset_hours(tz: str, at: datetime | None = None) -> float:
@@ -102,11 +106,17 @@ async def stage2(
         if cache is not None and key in cache:
             raw = cache[key]
         else:
-            raw, usage = await llm.score_match(a_pub, b_pub)
-            if cache is not None:
-                cache[key] = raw
-            if usages is not None:
-                usages.append((f"{agent.id}:{cand.id}", usage))
+            try:
+                raw, usage = await llm.score_match(a_pub, b_pub)
+            except LLMError as exc:  # one failed call should not fail the whole match list
+                log.warning("scoring %s -> %s failed: %s", agent.id, cand.id, exc)
+                raw = {"a_needs_b": 0, "b_needs_a": 0, "reason": "Scoring unavailable for this pair."}
+                usage = None
+            if usage is not None:  # don't cache or log failed calls
+                if cache is not None:
+                    cache[key] = raw
+                if usages is not None:
+                    usages.append((f"{agent.id}:{cand.id}", usage))
         a_needs_b, b_needs_a = _clamp(raw.get("a_needs_b")), _clamp(raw.get("b_needs_a"))
         base = float(min(a_needs_b, b_needs_a))
         ev = evidence_weight(cand.verified_signals)

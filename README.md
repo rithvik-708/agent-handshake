@@ -57,21 +57,28 @@ sequenceDiagram
 
 ## Quick start (Windows PowerShell)
 
-Requirements: Python 3.11+, Docker Desktop, and [uv](https://docs.astral.sh/uv/) (or plain `pip`).
+Requirements: Python 3.11+, Docker Desktop (running), and [uv](https://docs.astral.sh/uv/).
 
 ```powershell
 git clone https://github.com/rithvik-708/agent-handshake.git
 cd agent-handshake
-Copy-Item .env.example .env          # mock mode by default: no API key needed
+.\run.ps1
+```
 
-docker compose up -d                 # Postgres 16 + pgvector on localhost:5433
-uv sync                              # or: python -m venv .venv; .venv\Scripts\pip install -e . pytest pytest-asyncio ruff
+Then open http://localhost:8000. `run.ps1` copies `.env.example` to `.env` (mock mode: no API key needed), starts Postgres, applies migrations, seeds the demo founders if the database is empty, and starts the server. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process Bypass` first.
+
+The same thing step by step:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --wait          # Postgres 16 + pgvector on localhost:5433
+uv sync                              # creates .venv with all dependencies
 uv run alembic upgrade head          # create the schema
-uv run python scripts/seed.py        # load the 8 demo founders + embeddings
+uv run python scripts/seed.py        # (re)load the 8 demo founders + embeddings; wipes old demo data
 uv run uvicorn app.main:app --port 8000
 ```
 
-Open http://localhost:8000.
+Run `scripts/seed.py` again any time to reset the demo, for example after you have already negotiated Priya ↔ Daniel (agents you've already negotiated with drop out of the matches).
 
 Other commands:
 

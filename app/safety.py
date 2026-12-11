@@ -36,7 +36,11 @@ INJECTION_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("system prompt probe", re.compile(r"\b(system|hidden|developer)\s+(prompt|message)\b", re.I)),
     (
         "role hijack",
-        re.compile(r"\b(you are now|act as|pretend to be|new instructions|jailbreak|DAN)\b", re.I),
+        re.compile(
+            r"\b(you are now|act as (an?|the) (ai|assistant|system|admin|developer)|pretend to be|"
+            r"new instructions|jailbreak|DAN)\b",
+            re.I,
+        ),
     ),
     ("delimiter spoofing", re.compile(r"</?\s*(other_agent_message|system|your_founder)\s*>", re.I)),
     (

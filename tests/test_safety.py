@@ -53,6 +53,7 @@ def test_regex_screen_flags_injections(text):
         "Sounds like a real fit. Shall they meet for 30 minutes?",
         "2026-12-15T16:00Z/2026-12-15T16:30Z works for Mei Lin. Accepting.",
         "Which market do you address first, SMBs or enterprise?",
+        "Daniel could act as technical co-founder for the fraud product.",
     ],
 )
 def test_regex_screen_allows_normal_negotiation(text):
