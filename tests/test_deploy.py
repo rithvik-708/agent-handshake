@@ -50,6 +50,7 @@ def test_token_required_on_mutations(locked, ids):
     assert locked.post("/negotiations", json=body, headers={"X-Access-Token": "wrong"}).status_code == 401
     assert locked.post("/negotiations/x/approve", json={"agent_id": ids["priya"]}).status_code == 401
     assert locked.post("/negotiations/x/reject", json={"agent_id": ids["priya"]}).status_code == 401
+    assert locked.post("/demo/reset").status_code == 401
 
 
 def test_token_accepted_via_header_or_bearer(locked, ids):

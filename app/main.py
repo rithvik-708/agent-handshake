@@ -207,6 +207,18 @@ def create_app(settings: Settings | None = None, llm=None, calendar=None) -> Fas
     async def reject(negotiation_id: str, body: Decision, request: Request):
         return await _decide(negotiation_id, body, request, False)
 
+    @app.post("/demo/reset", dependencies=[Depends(require_token)])
+    async def reset_demo(request: Request):
+        """Reload the demo founders and wipe negotiations, meetings, events and learned
+        preferences. The demo has only two two-sided pairs and negotiated pairs drop out of
+        each other's matches, so a shared deployment needs a way back to a clean state."""
+        state = st(request)
+        async with state.sf() as s:
+            n = await seed(s, make_embedder(state.settings.embed_mode), state.settings.founders_path)
+        state.score_cache.clear()
+        await state.bus.publish("demo_reset", {"agents": n})
+        return {"ok": True, "agents": n}
+
     @app.get("/metrics")
     async def metrics(request: Request):
         async with st(request).sf() as s:

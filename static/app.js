@@ -228,6 +228,7 @@ function describe(ev) {
     case "proposal_rejected": return `${p.by_name} rejected the proposal`;
     case "safety_block": return `${p.sender_name}'s message blocked (${p.flag_reason})`;
     case "rate_limited": return `${p.owner_name} hit the limit of ${p.limit_per_hour} negotiations/hour`;
+    case "demo_reset": return `Demo reset: ${p.agents} founders reloaded`;
     default: return JSON.stringify(p);
   }
 }
@@ -280,6 +281,16 @@ $("#mallory").onclick = () => {
     ? state.current
     : state.agents.find((a) => a.owner_name.startsWith("Priya")).id;
   startNegotiation(mallory.id, target);
+};
+
+$("#reset").onclick = async () => {
+  if (!confirm("Reset the demo for everyone using this link? All negotiations and meetings are cleared.")) return;
+  try {
+    await api("/demo/reset", { method: "POST" });
+    location.reload();
+  } catch (e) {
+    alert(e.message);
+  }
 };
 
 loadAgents().then(refreshMetrics);

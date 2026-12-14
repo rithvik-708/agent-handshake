@@ -49,3 +49,20 @@ def test_websocket_feed_streams_events(client, ids):
             kinds.append(ws.receive_json()["kind"])
     assert kinds[0] == "negotiation_started"
     assert kinds.count("message") >= 3
+
+
+def test_demo_reset_brings_back_the_negotiated_pair(client, ids):
+    neg = run_negotiation(client, ids["priya"], ids["daniel"])
+    for agent in (ids["priya"], ids["daniel"]):
+        assert client.post(f"/negotiations/{neg['id']}/approve", json={"agent_id": agent}).is_success
+    names = [m["agent"]["owner_name"] for m in client.get(f"/agents/{ids['priya']}/matches").json()]
+    assert "Daniel Okafor" not in names  # negotiated pairs drop out of each other's matches
+
+    res = client.post("/demo/reset")
+    assert res.status_code == 200 and res.json()["agents"] == 8
+
+    top = client.get(f"/agents/{ids['priya']}/matches").json()[0]
+    assert top["agent"]["owner_name"] == "Daniel Okafor"
+    assert top["preference_weight"] == 1.0  # learned preferences were wiped too
+    assert client.get("/metrics").json()["negotiations"] == 0
+    assert run_negotiation(client, ids["priya"], ids["daniel"])["state"] == "awaiting_approval"

@@ -20,6 +20,7 @@ EVENT_KINDS = {
     "proposal_rejected",
     "safety_block",
     "rate_limited",
+    "demo_reset",
 }
 
 
