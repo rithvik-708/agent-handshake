@@ -6,7 +6,7 @@
 
 Agent Handshake is a working prototype of one loop in an "internet for personal AI agents." Each founder has an AI agent. The agent finds other founders where **the fit goes both ways**, negotiates a meeting with the other founder's agent, and books it only after **both humans approve**. The negotiation follows rules enforced in code, so the AI writes the messages but can't break the rules. Messages from other agents are treated as untrusted, so a malicious agent can't hijack the conversation or extract private data.
 
-**Status:** The full loop works end to end, from match to negotiation to approval to calendar invite. All 149 automated tests pass. The demo runs with one command and needs no API key. **The full loop now also runs on real NVIDIA NIM models** (Nemotron): real scoring, a 3-turn negotiation, both approvals, a booked meeting, and Mallory blocked. The Render deployment files are built; the first deploy is the next step. The matching-quality numbers below are still from the deterministic mock mode, because a full real-model evaluation hasn't finished yet.
+**Status:** The full loop works end to end, from match to negotiation to approval to calendar invite. All 149 automated tests pass. The demo runs with one command and needs no API key. **The full loop now also runs on real NVIDIA NIM models** (Nemotron): real scoring, a 3-turn negotiation, both approvals, a booked meeting, and Mallory blocked. The Render deployment files are built; the first deploy is the next step. On the real model, matching finds every known good pair (recall 1.0) with precision@3 of 0.69.
 
 ## 2. The problem and the idea
 
@@ -52,7 +52,7 @@ The demo uses 8 founders: a payments engineer, an ML engineer, a climate-hardwar
 
 ## 5. Evidence
 
-All numbers are **mock mode**: a deterministic keyword-overlap stand-in for the AI, with token counts estimated from character counts. They show the pipeline works correctly. **They are not a measure of real-model quality.**
+Rows are **mock mode** (a deterministic keyword-overlap stand-in for the AI, token counts estimated) unless marked **NIM**, which are measured on real NVIDIA Nemotron models. Mock rows show the pipeline works; NIM rows show real-model quality and cost.
 
 | Measure | Result |
 |---|---|
@@ -66,9 +66,11 @@ All numbers are **mock mode**: a deterministic keyword-overlap stand-in for the 
 | Tokens per successful negotiation | ~3,200 (estimate) |
 | End-to-end demo via live API | Match → negotiate → 2 approvals → booked; Mallory blocked |
 | **Live run on NVIDIA NIM** (Nemotron 3.5) | Priya's top match is Daniel (7.7). Agents agree a slot in **3 turns**, both approve, booked. Mallory blocked. **~4,700 tokens** per negotiation, **6.6 s** to agree, **~740 tokens** per scored pair. |
-| Full real-model matching evaluation | **Not yet measured** (first attempt hit the free tier's rate limit; retry logic added) |
+| **Matching evaluation on NIM** (same 50 profiles / 40 labelled pairs, 199 of 200 pairs scored) | precision@3 **0.69** · with min-score rule **0.77** · recall **1.0** · bad pairs kept out **0.55** · **592 tokens** per scored pair (measured) |
 
-Why bad pairs scored 0.5: the system always filled all 3 slots, even when nothing fit. Requiring a minimum two-sided score removes the weak suggestions and raises precision from 0.667 to 1.0.
+Real-model takeaway: it finds every good pair, but scores generously, so the minimum-score rule lifts precision only to 0.77 (vs 1.0 in mock). Tuning the scoring prompt and threshold is the first improvement.
+
+Why bad pairs scored 0.5 in mock mode: the system always filled all 3 slots, even when nothing fit. Requiring a minimum two-sided score removes the weak suggestions and raises precision from 0.667 to 1.0.
 
 ## 6. Architecture at a glance
 
@@ -105,7 +107,7 @@ flowchart LR
 - **Database:** the Postgres path is covered by the setup scripts, but this round of tests ran on SQLite.
 
 **Next 2–4 weeks (proposed)**
-1. Run the evaluation on NVIDIA NIM and publish real numbers for precision, tokens per match and time to match.
+1. Tune the scoring prompt and minimum-score threshold on NIM to lift precision@3 from 0.77 toward 1.0.
 2. Deploy to Render as a shareable demo.
 3. Add real user accounts.
 4. Connect a real Google Calendar through MCP.
