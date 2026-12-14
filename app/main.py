@@ -1,10 +1,11 @@
 """FastAPI app: REST routes, the live WebSocket feed and the static demo UI."""
 
+import hmac
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
@@ -54,6 +55,22 @@ def create_app(settings: Settings | None = None, llm=None, calendar=None) -> Fas
     def st(request: Request):
         return request.app.state
 
+    def require_token(request: Request) -> None:
+        """When ACCESS_TOKEN is set, mutating endpoints need it; otherwise they stay open."""
+        expected = request.app.state.settings.access_token
+        if not expected:
+            return
+        given = request.headers.get("x-access-token") or ""
+        auth = request.headers.get("authorization") or ""
+        if not given and auth.lower().startswith("bearer "):
+            given = auth[7:].strip()
+        if not hmac.compare_digest(given.encode(), expected.encode()):
+            raise HTTPException(401, "missing or invalid access token")
+
+    @app.get("/healthz")
+    async def healthz():
+        return {"ok": True}
+
     @app.get("/agents")
     async def list_agents(request: Request):
         async with st(request).sf() as s:
@@ -81,7 +98,7 @@ def create_app(settings: Settings | None = None, llm=None, calendar=None) -> Fas
         )
         return [r.model_dump() for r in results]
 
-    @app.post("/negotiations")
+    @app.post("/negotiations", dependencies=[Depends(require_token)])
     async def start_negotiation(body: StartNegotiation, request: Request, bg: BackgroundTasks):
         state = st(request)
         if body.agent_a == body.agent_b:
@@ -182,11 +199,11 @@ def create_app(settings: Settings | None = None, llm=None, calendar=None) -> Fas
         except approval.ApprovalError as exc:
             raise HTTPException(exc.status, exc.detail) from exc
 
-    @app.post("/negotiations/{negotiation_id}/approve")
+    @app.post("/negotiations/{negotiation_id}/approve", dependencies=[Depends(require_token)])
     async def approve(negotiation_id: str, body: Decision, request: Request):
         return await _decide(negotiation_id, body, request, True)
 
-    @app.post("/negotiations/{negotiation_id}/reject")
+    @app.post("/negotiations/{negotiation_id}/reject", dependencies=[Depends(require_token)])
     async def reject(negotiation_id: str, body: Decision, request: Request):
         return await _decide(negotiation_id, body, request, False)
 
@@ -203,6 +220,7 @@ def create_app(settings: Settings | None = None, llm=None, calendar=None) -> Fas
             "embed_mode": s.embed_mode,
             "max_turns": s.max_turns,
             "rate_limit_per_hour": s.rate_limit_per_hour,
+            "auth_required": bool(s.access_token),
         }
 
     @app.websocket("/ws/feed")

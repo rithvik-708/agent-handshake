@@ -141,7 +141,7 @@ class Engine:
             tokens = 0
             outcome: str | None = None
             detail = ""
-            use_classifier = self.settings.llm_mode == "real"
+            use_classifier = self.settings.llm_mode != "mock"
 
             while not state.finished:
                 sender = agents[state.next_sender()]

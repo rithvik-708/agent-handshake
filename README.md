@@ -101,6 +101,32 @@ EMBED_MODE=real        # optional; needs: uv sync --extra embeddings (downloads 
 
 Models are configurable: `NEGOTIATION_MODEL` (default `claude-sonnet-5-5`), `SCORING_MODEL` and `CLASSIFIER_MODEL` (default `claude-haiku-5-5`). If you switch `EMBED_MODE`, run `scripts/seed.py` again so the stored vectors match.
 
+### NVIDIA NIM mode
+
+Uses NVIDIA NIM's OpenAI-compatible API instead of Anthropic. Get a free key at https://build.nvidia.com, then in `.env`:
+
+```
+LLM_MODE=nim
+NVIDIA_API_KEY=nvapi-...
+```
+
+Defaults: `NIM_NEGOTIATION_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b`, `NIM_SCORING_MODEL` and `NIM_CLASSIFIER_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b`, `NIM_BASE_URL=https://integrate.api.nvidia.com/v1`, `NIM_REASONING=false` (Nemotron 3.5 reasons by default and can spend the whole output budget thinking, returning an empty reply; with reasoning off it answers in about a second). Open models don't reliably follow a JSON schema, so the schema goes into the prompt and the reply is parsed leniently (code fences and surrounding prose are tolerated). The protocol still validates every message and retries once, exactly as in the other modes.
+
+### Access token
+
+Set `ACCESS_TOKEN=<something>` to require it on `POST /negotiations`, `/approve` and `/reject` (header `X-Access-Token: <token>` or `Authorization: Bearer <token>`). Reads stay open. In the UI, open the page once as `/?token=<token>`: it is stored in the browser and removed from the address bar. Unset means open, as before.
+
+## Deploy on Render
+
+The repo has a `Dockerfile` and a `render.yaml` Blueprint (one web service plus a free Render Postgres; pgvector is enabled by the first migration).
+
+1. Push the repo to GitHub.
+2. In Render: **New → Blueprint**, connect GitHub, pick the repo, apply.
+3. When prompted for the `sync: false` secrets, set `ACCESS_TOKEN` (recommended) and, for NIM mode, `NVIDIA_API_KEY`; then change `LLM_MODE` to `nim` under the service's **Environment** tab. Leave `LLM_MODE=mock` to run without any key.
+4. Open `https://<service>.onrender.com/?token=<ACCESS_TOKEN>`.
+
+On start the container runs `alembic upgrade head`, seeds the demo founders only if the database is empty, and starts one uvicorn worker (the live feed's event bus is in memory). Render's `postgres://` URL is converted to `postgresql+asyncpg://` automatically. Caveats: the free web service sleeps when idle (first request is slow), `.ics` files in `meetings/` are lost on redeploy, and a negotiation in progress during a restart is lost.
+
 ## API
 
 | Method | Path | Purpose |
@@ -113,6 +139,7 @@ Models are configurable: `NEGOTIATION_MODEL` (default `claude-sonnet-5-5`), `SCO
 | POST | `/negotiations/{id}/reject` | `{agent_id}` |
 | GET | `/metrics` | Acceptance rate, tokens per successful match, median time to match, safety blocks |
 | WS | `/ws/feed` | Live events (recent history is replayed on connect) |
+| GET | `/healthz` | Liveness check (Render health check) |
 | GET | `/` | Demo UI |
 
 ## Design decisions

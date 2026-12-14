@@ -7,13 +7,35 @@ const esc = (s) =>
 
 const state = { agents: [], byId: {}, current: null, negotiation: null };
 
+// Optional access token: open the page once as /?token=..., it is kept in localStorage and
+// sent with every request. The token is removed from the address bar right away.
+const TOKEN_KEY = "handshake_access_token";
+(() => {
+  const url = new URL(window.location.href);
+  const t = url.searchParams.get("token");
+  if (t !== null) {
+    if (t) localStorage.setItem(TOKEN_KEY, t);
+    else localStorage.removeItem(TOKEN_KEY);
+    url.searchParams.delete("token");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+})();
+
+function authHeaders() {
+  const t = localStorage.getItem(TOKEN_KEY);
+  return t ? { "X-Access-Token": t } : {};
+}
+
 async function api(path, opts = {}) {
   const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeaders() },
     ...opts,
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    throw Object.assign(new Error("Access token required: open this page as /?token=YOUR_TOKEN"), { status: 401 });
+  }
   if (!res.ok) throw Object.assign(new Error(data.detail || res.statusText), { status: res.status });
   return data;
 }
